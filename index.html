@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ZHero — Zero to Hero in Your Career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ─── CSS Variables ─────────────────────────── */
+:root {
+  --bg: #070b14;
+  --bg2: #0d1525;
+  --bg3: #111a2e;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8edf8;
+  --text2: #8b9ab8;
+  --text3: #5a6a8a;
+  --accent: #4f8ef7;
+  --accent2: #7c5af5;
+  --accent3: #f04f94;
+  --gradient: linear-gradient(135deg, #4f8ef7, #7c5af5);
+  --gradient2: linear-gradient(135deg, #f04f94, #7c5af5);
+  --glow: rgba(79,142,247,0.2);
+  --glow2: rgba(124,90,245,0.2);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-sm: 0 4px 16px rgba(0,0,0,0.25);
+  --trans: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Cabinet Grotesk', sans-serif;
+}
+[data-theme="light"] {
+  --bg: #f0f4ff;
+  --bg2: #e6ecfa;
+  --bg3: #dde5f8;
+  --surface: rgba(255,255,255,0.85);
+  --surface2: rgba(255,255,255,0.95);
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #0f1628;
+  --text2: #4a5577;
+  --text3: #8a97b8;
+  --glow: rgba(79,142,247,0.12);
+  --glow2: rgba(124,90,245,0.12);
+  --shadow: 0 8px 32px rgba(79,142,247,0.12);
+  --shadow-sm: 0 4px 16px rgba(79,142,247,0.08);
+}
+
+/* ─── Reset ─────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background 0.4s,color 0.4s;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+img{max-width:100%}
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ─── Loader ─────────────────────────────────── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity 0.6s, visibility 0.6s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-inner{text-align:center}
+.loader-logo{font-family:var(--font-display);font-size:3rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.5rem;animation:pulse 1.2s ease-in-out infinite}
+.loader-bar{width:200px;height:3px;background:var(--surface2);border-radius:2px;overflow:hidden;margin:0 auto 1rem}
+.loader-progress{height:100%;background:var(--gradient);border-radius:2px;animation:loadProgress 1.8s ease forwards}
+.loader-text{color:var(--text2);font-size:0.85rem;letter-spacing:0.05em}
+@keyframes loadProgress{from{width:0}to{width:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+/* ─── Navbar ─────────────────────────────────── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;transition:var(--trans)}
+.navbar.scrolled{background:rgba(7,11,20,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+[data-theme="light"] .navbar.scrolled{background:rgba(240,244,255,0.85)}
+.nav-container{max-width:1280px;margin:0 auto;padding:0 2rem;height:70px;display:flex;align-items:center;gap:2rem}
+.nav-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:800;display:flex;align-items:center;gap:2px;cursor:pointer}
+.logo-zh{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:0.25rem;margin-left:auto}
+.nav-link{padding:0.45rem 1rem;border-radius:8px;color:var(--text2);font-size:0.9rem;font-weight:500;transition:var(--trans);cursor:pointer}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-actions{display:flex;align-items:center;gap:0.75rem}
+.theme-toggle{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:0.95rem;transition:var(--trans)}
+.theme-toggle:hover{background:var(--surface2);color:var(--text)}
+.nav-cta{padding:0.5rem 1.25rem;border-radius:10px;background:var(--gradient);color:#fff;font-size:0.88rem;font-weight:600;letter-spacing:0.02em;transition:var(--trans);box-shadow:0 4px 16px var(--glow)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--glow)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:8px;background:var(--surface)}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:1px;transition:var(--trans)}
+.mobile-menu{display:none;flex-direction:column;background:var(--bg2);border-top:1px solid var(--border);padding:1rem 2rem;gap:0.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:0.6rem 0.75rem;border-radius:8px;color:var(--text2);font-size:0.95rem;transition:var(--trans)}
+.mobile-menu a:hover{color:var(--text);background:var(--surface)}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.nav-cta{display:none}}
+
+/* ─── Page System ─────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+
+/* ─── Hero ───────────────────────────────────── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 2rem 80px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:orbFloat 8s ease-in-out infinite}
+.orb-1{width:600px;height:600px;background:radial-gradient(circle,#4f8ef7,transparent);top:-200px;right:-100px;animation-delay:0s}
+.orb-2{width:400px;height:400px;background:radial-gradient(circle,#7c5af5,transparent);bottom:-100px;left:-100px;animation-delay:3s}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,#f04f94,transparent);top:30%;left:40%;animation-delay:6s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.05)}}
+.hero-inner{max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-content{}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;padding:0.4rem 1rem 0.4rem 0.5rem;background:var(--surface);border:1px solid var(--border2);border-radius:100px;font-size:0.82rem;color:var(--text2);margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+.hero-badge-dot{width:26px;height:26px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,5vw,4.2rem);font-weight:800;line-height:1.1;margin-bottom:1.25rem;letter-spacing:-0.02em}
+.hero-title .gt{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-size:1.1rem;color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.75rem;border-radius:12px;background:var(--gradient);color:#fff;font-size:0.95rem;font-weight:600;transition:var(--trans);box-shadow:0 8px 24px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--glow)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.6rem;padding:0.75rem 1.75rem;border-radius:12px;background:var(--surface);border:1px solid var(--border2);color:var(--text);font-size:0.95rem;font-weight:500;transition:var(--trans)}
+.btn-ghost:hover{background:var(--surface2);border-color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;align-items:center;gap:1.5rem}
+.stat{text-align:center}
+.stat-number{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.78rem;color:var(--text2);letter-spacing:0.05em;text-transform:uppercase}
+.stat-div{width:1px;height:40px;background:var(--border2)}
+.hero-visual{position:relative;height:450px;display:flex;align-items:center;justify-content:center}
+.float-card{position:absolute;display:flex;align-items:center;gap:0.75rem;padding:0.7rem 1.1rem;background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:14px;font-size:0.85rem;font-weight:600;color:var(--text);white-space:nowrap;box-shadow:var(--shadow-sm);animation:cardFloat 4s ease-in-out infinite}
+.float-card-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:#fff;flex-shrink:0}
+.fc-a{top:10%;left:5%;animation-delay:0s}
+.fc-b{top:10%;right:5%;animation-delay:0.8s}
+.fc-c{top:50%;left:0%;transform:translateY(-50%);animation-delay:1.6s}
+.fc-d{bottom:15%;left:15%;animation-delay:2.4s}
+.fc-e{bottom:10%;right:5%;animation-delay:3.2s}
+.fc-f{top:40%;right:2%;animation-delay:1.2s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-center-ring{width:180px;height:180px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:#fff;box-shadow:0 0 60px var(--glow),0 0 120px var(--glow2);position:relative;z-index:2}
+.hero-center-ring::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px solid var(--border2);animation:spin 20s linear infinite}
+.hero-center-ring::after{content:'';position:absolute;inset:-40px;border-radius:50%;border:1px dashed var(--border);animation:spin 30s linear infinite reverse}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--text3);font-size:1.2rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}.hero{padding-bottom:3rem}}
+
+/* ─── Section Commons ─────────────────────────── */
+.container{max-width:1280px;margin:0 auto;padding:0 2rem}
+.section-label{display:inline-block;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);padding:0.35rem 0.9rem;border-radius:100px;margin-bottom:1rem}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.2;margin-bottom:1rem;letter-spacing:-0.02em}
+.section-subtitle{font-size:1.05rem;color:var(--text2);line-height:1.7;max-width:600px}
+.gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─── About ───────────────────────────────────── */
+.about{padding:8rem 0}
+.about .container{text-align:center}
+.about .section-subtitle{margin:0 auto 4rem}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;text-align:left}
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.features-grid{grid-template-columns:1fr}}
+.feature-card{padding:1.75rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:var(--trans);opacity:0;transform:translateY(20px)}
+.feature-card.visible{opacity:1;transform:translateY(0);transition:opacity 0.5s,transform 0.5s}
+.feature-card:hover{background:var(--surface2);border-color:var(--border2);transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.feature-icon{width:46px;height:46px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;margin-bottom:1rem}
+.feature-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;font-family:var(--font-display)}
+.feature-card p{font-size:0.88rem;color:var(--text2);line-height:1.65}
+
+/* ─── Preview Roles Strip ─────────────────────── */
+.roles-preview{padding:0 0 8rem;background:var(--bg)}
+.roles-preview .container{text-align:center}
+.roles-preview .section-subtitle{margin:0 auto 3rem}
+.preview-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;margin-bottom:2.5rem}
+.preview-role-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:var(--trans)}
+.preview-role-card:hover{background:var(--surface2);border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 24px var(--glow)}
+.preview-role-card .role-icon{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;margin:0 auto 0.75rem}
+.preview-role-card h4{font-size:0.82rem;font-weight:600;color:var(--text);line-height:1.3}
+.preview-cta{margin-top:1rem}
+
+/* ─── Roles Page ──────────────────────────────── */
+.roles-page{padding:100px 0 6rem}
+.roles-header{margin-bottom:3rem}
+.back-btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.5rem 1rem;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:0.88rem;font-weight:500;transition:var(--trans);margin-bottom:2rem;cursor:pointer}
+.back-btn:hover{background:var(--surface2);color:var(--text)}
+.roles-title-block{margin-bottom:2rem}
+.search-filter-bar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.search-box{display:flex;align-items:center;gap:0.75rem;flex:1;min-width:200px;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:0.65rem 1rem;transition:var(--trans)}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.search-box i{color:var(--text3);flex-shrink:0}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-size:0.9rem;font-family:inherit;width:100%}
+.search-box input::placeholder{color:var(--text3)}
+.filter-tabs{display:flex;gap:0.5rem;flex-wrap:wrap}
+.filter-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.55rem 1.1rem;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:0.85rem;font-weight:500;transition:var(--trans);cursor:pointer}
+.filter-btn:hover,.filter-btn.active{background:var(--gradient);border-color:transparent;color:#fff}
+.roles-section{margin-bottom:3rem}
+.roles-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.roles-section-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.4rem 1rem;border-radius:100px;font-size:0.8rem;font-weight:700}
+.it-badge{background:rgba(79,142,247,0.12);color:#4f8ef7;border:1px solid rgba(79,142,247,0.2)}
+.non-it-badge{background:rgba(240,79,148,0.12);color:#f04f94;border:1px solid rgba(240,79,148,0.2)}
+.roles-count{font-size:0.85rem;color:var(--text3)}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.role-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;cursor:pointer;transition:var(--trans);position:relative;overflow:hidden}
+.role-card::before{content:'';position:absolute;inset:0;background:var(--gradient);opacity:0;transition:opacity 0.3s}
+.role-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 32px var(--glow)}
+.role-card:hover::before{opacity:0.04}
+.role-card-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#fff;margin-bottom:1rem}
+.role-card h3{font-size:1rem;font-weight:700;margin-bottom:0.4rem;font-family:var(--font-display)}
+.role-card p{font-size:0.84rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.role-card-footer{display:flex;align-items:center;justify-content:space-between}
+.role-type-tag{font-size:0.72rem;font-weight:700;padding:0.3rem 0.75rem;border-radius:100px}
+.role-type-tag.it{background:rgba(79,142,247,0.12);color:#4f8ef7}
+.role-type-tag.non-it{background:rgba(240,79,148,0.12);color:#f04f94}
+.role-card-arrow{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:var(--text2);transition:var(--trans)}
+.role-card:hover .role-card-arrow{background:var(--accent);color:#fff;transform:translateX(2px)}
+.no-results{text-align:center;padding:4rem 2rem;color:var(--text3)}
+.no-results i{font-size:3rem;margin-bottom:1rem;display:block}
+.no-results h3{font-size:1.2rem;margin-bottom:0.5rem;color:var(--text2)}
+
+/* ─── Bookmark Button ─────────────────────────── */
+.bookmark-btn{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--text3);transition:var(--trans);cursor:pointer;z-index:2}
+.bookmark-btn:hover,.bookmark-btn.saved{color:#f7c059;border-color:rgba(247,192,89,0.3);background:rgba(247,192,89,0.1)}
+
+/* ─── AI Recommender Section ─────────────────── */
+.ai-section{padding:5rem 0;background:var(--bg2)}
+.ai-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:2.5rem;max-width:700px;margin:0 auto;text-align:center}
+.ai-icon{width:64px;height:64px;border-radius:18px;background:var(--gradient2);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;margin:0 auto 1.5rem;box-shadow:0 8px 24px var(--glow2)}
+.ai-card h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:0.75rem}
+.ai-card p{color:var(--text2);margin-bottom:1.5rem;font-size:0.95rem}
+.ai-interests{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-bottom:1.5rem}
+.interest-chip{padding:0.45rem 1rem;border-radius:100px;background:var(--surface2);border:1px solid var(--border2);font-size:0.82rem;color:var(--text2);cursor:pointer;transition:var(--trans)}
+.interest-chip.active{background:var(--gradient);border-color:transparent;color:#fff}
+.ai-recommend-btn{padding:0.7rem 2rem;border-radius:12px;background:var(--gradient2);color:#fff;font-size:0.95rem;font-weight:600;transition:var(--trans);box-shadow:0 8px 24px var(--glow2)}
+.ai-recommend-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px var(--glow2)}
+.ai-results{margin-top:1.5rem;display:none}
+.ai-results.visible{display:block}
+.ai-result-cards{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:1rem}
+.ai-result-chip{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1.1rem;border-radius:100px;background:var(--surface2);border:1px solid var(--border2);font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--trans)}
+.ai-result-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ─── Detail Page ─────────────────────────────── */
+.detail-page{padding:100px 0 6rem}
+.detail-header{margin-bottom:3rem}
+.detail-role-meta{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.detail-role-icon{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.detail-title-group h1{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:0.5rem}
+.detail-desc{color:var(--text2);line-height:1.8;font-size:1rem;max-width:700px}
+.detail-section{margin-bottom:3rem}
+.detail-section-title{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem;color:var(--text)}
+.detail-section-title i{color:var(--accent)}
+.skills-tags{display:flex;flex-wrap:wrap;gap:0.6rem}
+.skill-tag{display:inline-flex;align-items:center;gap:0.5rem;padding:0.45rem 1rem;border-radius:100px;background:var(--surface);border:1px solid var(--border2);font-size:0.83rem;color:var(--text);transition:var(--trans)}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent)}
+.skill-tag i{color:var(--accent);font-size:0.8rem}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:var(--trans)}
+.project-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.project-num{font-family:var(--font-display);font-size:2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:0.5rem}
+.project-card h4{font-size:0.95rem;font-weight:700;margin-bottom:0.5rem}
+.project-card p{font-size:0.85rem;color:var(--text2);line-height:1.6;margin-bottom:0.75rem}
+.project-difficulty{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:700;padding:0.3rem 0.75rem;border-radius:100px}
+.diff-beginner{background:rgba(52,211,153,0.12);color:#34d399}
+.diff-intermediate{background:rgba(251,191,36,0.12);color:#fbbf24}
+.diff-advanced{background:rgba(248,113,113,0.12);color:#f87171}
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.platform-card{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:var(--trans);cursor:pointer}
+.platform-card:hover{border-color:var(--border2);transform:translateX(4px);box-shadow:var(--shadow-sm)}
+.platform-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.platform-info{flex:1;min-width:0}
+.platform-info h5{font-size:0.88rem;font-weight:700;margin-bottom:0.15rem}
+.platform-info p{font-size:0.78rem;color:var(--text2)}
+.platform-arrow{font-size:0.7rem;color:var(--text3)}
+
+/* ─── Progress Dashboard ──────────────────────── */
+.progress-section{padding:5rem 0;background:var(--bg)}
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+@media(max-width:700px){.progress-grid{grid-template-columns:1fr}}
+.progress-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem}
+.progress-card h3{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem}
+.progress-empty{text-align:center;padding:2rem;color:var(--text3);font-size:0.9rem}
+.progress-empty i{font-size:2rem;display:block;margin-bottom:0.75rem;opacity:0.5}
+.saved-role-item{display:flex;align-items:center;gap:0.75rem;padding:0.65rem 0;border-bottom:1px solid var(--border)}
+.saved-role-item:last-child{border-bottom:none}
+.sri-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:#fff;flex-shrink:0}
+.sri-info{flex:1;min-width:0}
+.sri-info h4{font-size:0.88rem;font-weight:600}
+.sri-info span{font-size:0.75rem;color:var(--text3)}
+.sri-remove{width:26px;height:26px;border-radius:6px;background:none;border:none;color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:0.8rem;cursor:pointer;transition:var(--trans)}
+.sri-remove:hover{color:#f87171;background:rgba(248,113,113,0.1)}
+.progress-bar-item{margin-bottom:1rem}
+.pbi-header{display:flex;justify-content:space-between;margin-bottom:0.4rem;font-size:0.83rem}
+.pbi-header span:first-child{color:var(--text2)}
+.pbi-header span:last-child{color:var(--accent);font-weight:700}
+.pbi-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.pbi-fill{height:100%;border-radius:3px;background:var(--gradient);transition:width 1s ease}
+
+/* ─── Footer ──────────────────────────────────── */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
+.footer-logo{font-family:var(--font-display);font-size:1.5rem;font-weight:800;margin-bottom:1rem}
+.footer-brand p{font-size:0.88rem;color:var(--text2);line-height:1.7;margin-bottom:1.25rem}
+.social-links{display:flex;gap:0.6rem}
+.social-links a{width:36px;height:36px;border-radius:9px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--text2);transition:var(--trans)}
+.social-links a:hover{background:var(--gradient);border-color:transparent;color:#fff}
+.footer-col h4{font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem;color:var(--text)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col li a{font-size:0.88rem;color:var(--text2);transition:var(--trans)}
+.footer-col li a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
+.footer-bottom p{font-size:0.82rem;color:var(--text3)}
+
+/* ─── Toast ───────────────────────────────────── */
+.toast-container{position:fixed;bottom:2rem;right:2rem;z-index:2000;display:flex;flex-direction:column;gap:0.6rem}
+.toast{padding:0.75rem 1.25rem;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;font-size:0.88rem;color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;gap:0.6rem;animation:toastIn 0.3s ease;backdrop-filter:blur(20px)}
+.toast i{color:var(--accent)}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ─── Transitions ─────────────────────────────── */
+.page{animation:pageFade 0.3s ease}
+@keyframes pageFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── Light mode overrides ─────────────────────── */
+[data-theme="light"] .hero-orb{opacity:0.08}
+[data-theme="light"] .float-card{background:rgba(255,255,255,0.9);box-shadow:0 8px 24px rgba(79,142,247,0.1)}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">ZHero</div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+    <p class="loader-text">Preparing your career roadmap…</p>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="navbar">
+  <div class="nav-container">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      <span class="logo-zh">ZH</span>ero
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home');scrollToSection('about')" class="nav-link">About</a>
+      <a href="#" onclick="showPage('roles')" class="nav-link">Explore Roles</a>
+      <a href="#" onclick="showPage('dashboard')" class="nav-link">Dashboard</a>
+      <a href="#" onclick="scrollToSection('footer')" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+      <button class="nav-cta" onclick="showPage('roles')">Get Started</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');closeMobileMenu()">Home</a>
+    <a href="#" onclick="showPage('roles');closeMobileMenu()">Explore Roles</a>
+    <a href="#" onclick="showPage('dashboard');closeMobileMenu()">Dashboard</a>
+    <a href="#" onclick="scrollToSection('footer');closeMobileMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<main id="page-home" class="page active">
+
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <canvas id="heroCanvas"></canvas>
+    </div>
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <div class="hero-badge"><div class="hero-badge-dot"><i class="fas fa-rocket"></i></div><span>Career Platform for Freshers</span></div>
+        <h1 class="hero-title">Zero to <span class="gt">Hero</span><br/>in Your Career</h1>
+        <p class="hero-subtitle">Discover the exact skills, projects, and learning paths for every role in the software industry. Your roadmap starts here.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('roles')"><span>Explore Roles</span><i class="fas fa-arrow-right"></i></button>
+          <button class="btn-ghost" onclick="scrollToSection('about')"><i class="fas fa-play-circle"></i><span>How it works</span></button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-number">25+</span><span class="stat-label">Career Roles</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-number">100+</span><span class="stat-label">Project Ideas</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-number">50+</span><span class="stat-label">Platforms</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-center-ring">ZH</div>
+        <div class="float-card fc-a"><div class="float-card-icon" style="background:linear-gradient(135deg,#5b8cff,#8b6df5)"><i class="fas fa-code"></i></div><span>Software Developer</span></div>
+        <div class="float-card fc-b"><div class="float-card-icon" style="background:linear-gradient(135deg,#fa709a,#fee140)"><i class="fas fa-chart-bar"></i></div><span>Data Scientist</span></div>
+        <div class="float-card fc-c"><div class="float-card-icon" style="background:linear-gradient(135deg,#f7971e,#ffd200)"><i class="fas fa-shield-alt"></i></div><span>Cybersecurity</span></div>
+        <div class="float-card fc-d"><div class="float-card-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)"><i class="fas fa-palette"></i></div><span>UI/UX Designer</span></div>
+        <div class="float-card fc-e"><div class="float-card-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"><i class="fas fa-cloud"></i></div><span>Cloud Engineer</span></div>
+        <div class="float-card fc-f"><div class="float-card-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)"><i class="fas fa-brain"></i></div><span>ML Engineer</span></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#" onclick="scrollToSection('about')"><i class="fas fa-chevron-down"></i></a>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-label">About Zhero</div>
+      <h2 class="section-title">Your Career GPS for the<br/><span class="gradient-text">Software Industry</span></h2>
+      <p class="section-subtitle">Whether you're a CS graduate or a non-tech professional looking to pivot, Zhero gives you a crystal-clear roadmap — skills, projects, and resources — for every role.</p>
+      <div class="features-grid">
+        <div class="feature-card" data-animate><div class="feature-icon"><i class="fas fa-map-signs"></i></div><h3>Role Roadmaps</h3><p>Detailed skill trees and learning paths for 25+ IT and non-IT roles in the software industry.</p></div>
+        <div class="feature-card" data-animate><div class="feature-icon"><i class="fas fa-tools"></i></div><h3>Project Ideas</h3><p>Curated hands-on project suggestions to build your portfolio and stand out to recruiters.</p></div>
+        <div class="feature-card" data-animate><div class="feature-icon"><i class="fas fa-graduation-cap"></i></div><h3>Learning Resources</h3><p>Handpicked platforms like Coursera, Udemy, and YouTube channels tailored to each role.</p></div>
+        <div class="feature-card" data-animate><div class="feature-icon"><i class="fas fa-bookmark"></i></div><h3>Save & Track</h3><p>Bookmark roles, get AI-powered recommendations, and track your learning progress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Recommender -->
+  <section class="ai-section" id="ai">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div class="section-label">AI Powered</div>
+        <h2 class="section-title">Find Your <span class="gradient-text">Perfect Role</span></h2>
+        <p class="section-subtitle" style="margin:0 auto">Tell us what you enjoy and we'll match you to the best career paths.</p>
+      </div>
+      <div class="ai-card">
+        <div class="ai-icon"><i class="fas fa-robot"></i></div>
+        <h3>AI Role Recommender</h3>
+        <p>Select your interests and we'll suggest the best matching careers for you.</p>
+        <div class="ai-interests" id="aiInterests">
+          <span class="interest-chip" data-interest="coding" onclick="toggleInterest(this)">💻 Coding</span>
+          <span class="interest-chip" data-interest="design" onclick="toggleInterest(this)">🎨 Design</span>
+          <span class="interest-chip" data-interest="data" onclick="toggleInterest(this)">📊 Data & Analytics</span>
+          <span class="interest-chip" data-interest="security" onclick="toggleInterest(this)">🔒 Security</span>
+          <span class="interest-chip" data-interest="management" onclick="toggleInterest(this)">📋 Management</span>
+          <span class="interest-chip" data-interest="marketing" onclick="toggleInterest(this)">📢 Marketing</span>
+          <span class="interest-chip" data-interest="cloud" onclick="toggleInterest(this)">☁️ Cloud / Infra</span>
+          <span class="interest-chip" data-interest="writing" onclick="toggleInterest(this)">✍️ Writing</span>
+          <span class="interest-chip" data-interest="ai" onclick="toggleInterest(this)">🤖 AI / ML</span>
+          <span class="interest-chip" data-interest="mobile" onclick="toggleInterest(this)">📱 Mobile Apps</span>
+        </div>
+        <button class="ai-recommend-btn" onclick="runAIRecommender()"><i class="fas fa-magic"></i> Recommend Roles</button>
+        <div class="ai-results" id="aiResults">
+          <p style="font-size:0.9rem;color:var(--text2);margin-bottom:0.5rem">Based on your interests, explore these roles:</p>
+          <div class="ai-result-cards" id="aiResultCards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview Roles -->
+  <section class="roles-preview" id="preview">
+    <div class="container">
+      <div class="section-label">Popular Roles</div>
+      <h2 class="section-title">Start Exploring <span class="gradient-text">Top Roles</span></h2>
+      <p class="section-subtitle" style="margin:0 auto 2.5rem">Pick any role and get an instant roadmap with skills, projects and resources.</p>
+      <div class="preview-cards" id="previewCards"></div>
+      <div class="preview-cta"><button class="btn-primary" onclick="showPage('roles')"><span>View All 25+ Roles</span><i class="fas fa-arrow-right"></i></button></div>
+    </div>
+  </section>
+</main>
+
+<!-- ROLES PAGE -->
+<main id="page-roles" class="page">
+  <section class="roles-page">
+    <div class="container">
+      <div class="roles-header">
+        <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</button>
+        <div class="roles-title-block">
+          <div class="section-label">Explore Careers</div>
+          <h2 class="section-title">Find Your <span class="gradient-text">Perfect Role</span></h2>
+          <p class="section-subtitle">Browse 25+ career paths in the software industry. Click any role to see skills, projects and resources.</p>
+        </div>
+        <div class="search-filter-bar">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search roles…" oninput="filterRoles()"/></div>
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+            <button class="filter-btn" data-filter="it" onclick="setFilter('it',this)"><i class="fas fa-laptop-code"></i> IT Roles</button>
+            <button class="filter-btn" data-filter="non-it" onclick="setFilter('non-it',this)"><i class="fas fa-briefcase"></i> Non-IT Roles</button>
+          </div>
+        </div>
+      </div>
+      <div class="roles-section" id="itSection">
+        <div class="roles-section-header">
+          <div class="roles-section-badge it-badge"><i class="fas fa-laptop-code"></i> IT Roles</div>
+          <span class="roles-count" id="itCount"></span>
+        </div>
+        <div class="roles-grid" id="itRolesGrid"></div>
+      </div>
+      <div class="roles-section" id="nonItSection">
+        <div class="roles-section-header">
+          <div class="roles-section-badge non-it-badge"><i class="fas fa-briefcase"></i> Non-IT Roles</div>
+          <span class="roles-count" id="nonItCount"></span>
+        </div>
+        <div class="roles-grid" id="nonItRolesGrid"></div>
+      </div>
+      <div class="no-results" id="noResults" style="display:none"><i class="fas fa-search"></i><h3>No roles found</h3><p>Try a different keyword or clear the search.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- DETAIL PAGE -->
+<main id="page-detail" class="page">
+  <section class="detail-page">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('roles')"><i class="fas fa-arrow-left"></i> Back to Roles</button>
+      <div id="detailContent"></div>
+    </div>
+  </section>
+</main>
+
+<!-- DASHBOARD PAGE -->
+<main id="page-dashboard" class="page">
+  <section class="progress-section" style="padding-top:100px">
+    <div class="container">
+      <button class="back-btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</button>
+      <div class="section-label">Your Space</div>
+      <h2 class="section-title">Progress <span class="gradient-text">Dashboard</span></h2>
+      <p class="section-subtitle">Track your saved roles and learning progress all in one place.</p>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3><i class="fas fa-bookmark" style="color:var(--accent)"></i> Saved Roles</h3>
+          <div id="savedRolesList"><div class="progress-empty"><i class="fas fa-bookmark"></i>No roles saved yet. Browse roles and click the bookmark icon.</div></div>
+        </div>
+        <div class="progress-card">
+          <h3><i class="fas fa-chart-line" style="color:var(--accent2)"></i> Exploration Stats</h3>
+          <div id="explorationStats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-zh">Z</span>hero</div>
+        <p>Empowering freshers to navigate their career journey in the software industry with clarity and confidence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('roles')">Explore Roles</a></li>
+          <li><a href="#" onclick="setFilter('it',null);showPage('roles')">IT Careers</a></li>
+          <li><a href="#" onclick="setFilter('non-it',null);showPage('roles')">Non-IT Careers</a></li>
+          <li><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://www.coursera.org" target="_blank">Coursera</a></li>
+          <li><a href="https://www.udemy.com" target="_blank">Udemy</a></li>
+          <li><a href="https://www.youtube.com" target="_blank">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/learning" target="_blank">LinkedIn Learning</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@zhero.dev"><i class="fas fa-envelope"></i> hello@zhero.dev</a></li>
+          <li><a href="#"><i class="fab fa-twitter"></i> @zherodev</a></li>
+          <li><a href="#"><i class="fab fa-linkedin-in"></i> Zhero Platform</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Zhero. Built with ❤️ for freshers everywhere.</p>
+      <p>Designed to inspire careers, not just inform them.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =============================================
+   ZHERO — Upgraded Complete Script
+   ============================================= */
+
+/* ─── Role Data ─────────────────────────────── */
+const rolesData = [
+  { id:"software-developer", title:"Software Developer", type:"it", icon:"fas fa-code", color:"linear-gradient(135deg,#5b8cff,#7c6af5)", shortDesc:"Build software applications using programming languages and frameworks.", description:"Software Developers design, build, and maintain software applications. They work across the full development lifecycle — from understanding requirements and writing code to testing and deploying software. This is one of the most versatile and in-demand roles in tech.", skills:[{name:"Python / Java / C++",icon:"fab fa-python"},{name:"Data Structures & Algorithms",icon:"fas fa-project-diagram"},{name:"Object-Oriented Programming",icon:"fas fa-cubes"},{name:"Version Control (Git)",icon:"fab fa-git-alt"},{name:"SQL & Databases",icon:"fas fa-database"},{name:"REST APIs",icon:"fas fa-plug"},{name:"Problem Solving",icon:"fas fa-lightbulb"},{name:"System Design",icon:"fas fa-sitemap"},{name:"Testing & Debugging",icon:"fas fa-bug"}], projects:[{title:"Library Management System",desc:"Build a full-featured library app with CRUD operations, book borrowing and return tracking, and user authentication.",difficulty:"beginner"},{title:"URL Shortener Service",desc:"Create a service like bit.ly with link tracking, analytics dashboard, and expiration logic.",difficulty:"intermediate"},{title:"Distributed Task Queue",desc:"Implement a job queue system with workers, priority queues, retries and a monitoring dashboard.",difficulty:"advanced"}], platforms:[{name:"LeetCode",desc:"DSA & Coding Prep",icon:"fas fa-terminal",color:"#FFA116",url:"https://leetcode.com"},{name:"freeCodeCamp",desc:"Free coding curriculum",icon:"fab fa-free-code-camp",color:"#0a0a23",url:"https://freecodecamp.org"},{name:"Coursera",desc:"University courses",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Udemy",desc:"Video courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"MIT OpenCourseWare",desc:"Free MIT lectures",icon:"fas fa-university",color:"#750014",url:"https://ocw.mit.edu"}] },
+  { id:"frontend-developer", title:"Frontend Developer", type:"it", icon:"fas fa-laptop-code", color:"linear-gradient(135deg,#f093fb,#f5576c)", shortDesc:"Create beautiful, interactive user interfaces for the web.", description:"Frontend Developers build the visual side of websites and web apps — everything users see and interact with. They turn designs into responsive, accessible, and performant web experiences using HTML, CSS, and JavaScript frameworks.", skills:[{name:"HTML5 & CSS3",icon:"fab fa-html5"},{name:"JavaScript (ES6+)",icon:"fab fa-js"},{name:"React / Vue / Angular",icon:"fab fa-react"},{name:"Responsive Design",icon:"fas fa-mobile-alt"},{name:"Tailwind CSS / SCSS",icon:"fas fa-paint-brush"},{name:"TypeScript",icon:"fas fa-code"},{name:"Web Performance",icon:"fas fa-tachometer-alt"},{name:"REST APIs / GraphQL",icon:"fas fa-plug"},{name:"Git & GitHub",icon:"fab fa-github"}], projects:[{title:"Portfolio Website",desc:"Build a personal portfolio with animations, project showcase, contact form and dark/light mode toggle.",difficulty:"beginner"},{title:"E-Commerce Product Page",desc:"Create a product listing page with filters, cart functionality, search, and checkout flow.",difficulty:"intermediate"},{title:"Real-Time Dashboard",desc:"Build an analytics dashboard with live data charts, WebSockets, and customizable widgets.",difficulty:"advanced"}], platforms:[{name:"Frontend Masters",desc:"Expert-led frontend courses",icon:"fas fa-chalkboard-teacher",color:"#C72C41",url:"https://frontendmasters.com"},{name:"The Odin Project",desc:"Full free web dev curriculum",icon:"fas fa-book-open",color:"#d14829",url:"https://theodinproject.com"},{name:"MDN Web Docs",desc:"Official web standards reference",icon:"fab fa-firefox",color:"#FF7139",url:"https://developer.mozilla.org"},{name:"Scrimba",desc:"Interactive coding courses",icon:"fas fa-play",color:"#32D9CB",url:"https://scrimba.com"},{name:"YouTube (Traversy)",desc:"Brad Traversy tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@TraversyMedia"}] },
+  { id:"backend-developer", title:"Backend Developer", type:"it", icon:"fas fa-server", color:"linear-gradient(135deg,#4facfe,#00f2fe)", shortDesc:"Build the server-side logic, APIs and databases that power applications.", description:"Backend Developers create the engine that powers applications — servers, databases, APIs, and business logic. They ensure data is processed securely, systems scale under load, and services communicate reliably.", skills:[{name:"Node.js / Python / Java",icon:"fab fa-node-js"},{name:"REST & GraphQL APIs",icon:"fas fa-plug"},{name:"SQL Databases (PostgreSQL)",icon:"fas fa-database"},{name:"NoSQL (MongoDB, Redis)",icon:"fas fa-leaf"},{name:"Authentication & JWT",icon:"fas fa-lock"},{name:"Microservices Architecture",icon:"fas fa-cubes"},{name:"Docker & Containers",icon:"fab fa-docker"},{name:"Message Queues",icon:"fas fa-exchange-alt"},{name:"System Design",icon:"fas fa-sitemap"}], projects:[{title:"RESTful API for a Blog",desc:"Build a full CRUD API with user authentication, post management, comments, and JWT tokens.",difficulty:"beginner"},{title:"Real-Time Chat Backend",desc:"Create a WebSocket-based chat server with rooms, user presence, message history, and rate limiting.",difficulty:"intermediate"},{title:"Microservices E-Commerce",desc:"Decompose an e-commerce app into services (auth, products, orders, payments) with an API gateway.",difficulty:"advanced"}], platforms:[{name:"Node.js Official Docs",desc:"Backend JavaScript runtime",icon:"fab fa-node",color:"#339933",url:"https://nodejs.org"},{name:"Coursera",desc:"Backend specializations",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Roadmap.sh",desc:"Backend developer roadmap",icon:"fas fa-map",color:"#4CAF50",url:"https://roadmap.sh/backend"},{name:"Udemy",desc:"Practical backend courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"YouTube (Fireship)",desc:"Modern backend tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@Fireship"}] },
+  { id:"fullstack-developer", title:"Full Stack Developer", type:"it", icon:"fas fa-layer-group", color:"linear-gradient(135deg,#43e97b,#38f9d7)", shortDesc:"Handle both frontend and backend development end-to-end.", description:"Full Stack Developers are versatile engineers who can build complete applications from database to UI. They are comfortable with server-side logic, APIs, databases, and creating polished user interfaces.", skills:[{name:"HTML, CSS, JavaScript",icon:"fab fa-html5"},{name:"React / Next.js",icon:"fab fa-react"},{name:"Node.js / Express",icon:"fab fa-node-js"},{name:"MongoDB / PostgreSQL",icon:"fas fa-database"},{name:"REST APIs",icon:"fas fa-plug"},{name:"Authentication (OAuth, JWT)",icon:"fas fa-lock"},{name:"Docker Basics",icon:"fab fa-docker"},{name:"CI/CD Pipelines",icon:"fas fa-code-branch"},{name:"Cloud Deployment",icon:"fas fa-cloud"}], projects:[{title:"Full-Stack Todo App",desc:"Build a todo app with user accounts, real-time updates, categories, and cloud sync using MERN stack.",difficulty:"beginner"},{title:"Social Media Clone",desc:"Clone core features of Instagram/Twitter: posts, follows, likes, comments, image uploads.",difficulty:"intermediate"},{title:"SaaS Dashboard Platform",desc:"Build a multi-tenant SaaS product with subscriptions, role-based access, and a data dashboard.",difficulty:"advanced"}], platforms:[{name:"The Odin Project",desc:"Full stack web dev path",icon:"fas fa-book-open",color:"#d14829",url:"https://theodinproject.com"},{name:"Full Stack Open",desc:"Helsinki University free course",icon:"fas fa-university",color:"#0000AF",url:"https://fullstackopen.com"},{name:"Udemy",desc:"MERN, MEAN courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"freeCodeCamp",desc:"Free full-stack curriculum",icon:"fab fa-free-code-camp",color:"#0a0a23",url:"https://freecodecamp.org"},{name:"Scrimba",desc:"Interactive full stack courses",icon:"fas fa-play",color:"#32D9CB",url:"https://scrimba.com"}] },
+  { id:"data-scientist", title:"Data Scientist", type:"it", icon:"fas fa-chart-line", color:"linear-gradient(135deg,#fa709a,#fee140)", shortDesc:"Extract insights from data using statistics, ML, and visualization.", description:"Data Scientists turn raw data into actionable insights and predictive models. They blend statistics, machine learning, and domain knowledge to help organizations make data-driven decisions.", skills:[{name:"Python (Pandas, NumPy)",icon:"fab fa-python"},{name:"Machine Learning (sklearn)",icon:"fas fa-robot"},{name:"Statistics & Probability",icon:"fas fa-chart-bar"},{name:"Data Visualization",icon:"fas fa-chart-pie"},{name:"SQL & Data Wrangling",icon:"fas fa-database"},{name:"Jupyter Notebooks",icon:"fas fa-book"},{name:"Deep Learning Basics",icon:"fas fa-brain"},{name:"Feature Engineering",icon:"fas fa-cogs"},{name:"A/B Testing",icon:"fas fa-flask"}], projects:[{title:"Customer Churn Prediction",desc:"Build an ML model to predict which customers are likely to leave using logistic regression and random forest.",difficulty:"beginner"},{title:"Movie Recommendation System",desc:"Create a collaborative filtering recommender system using user ratings and matrix factorization.",difficulty:"intermediate"},{title:"Time Series Forecasting",desc:"Build a stock price or demand forecasting system using LSTM networks and ARIMA models.",difficulty:"advanced"}], platforms:[{name:"Kaggle",desc:"Competitions & datasets",icon:"fas fa-trophy",color:"#20BEFF",url:"https://kaggle.com"},{name:"Coursera (Andrew Ng)",desc:"ML specialization",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org/specializations/machine-learning-introduction"},{name:"fast.ai",desc:"Practical deep learning",icon:"fas fa-bolt",color:"#00A98F",url:"https://fast.ai"},{name:"DataCamp",desc:"Data science skill tracks",icon:"fas fa-chart-line",color:"#03EF62",url:"https://datacamp.com"},{name:"YouTube (StatQuest)",desc:"Statistics & ML explained",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@statquest"}] },
+  { id:"data-analyst", title:"Data Analyst", type:"it", icon:"fas fa-chart-bar", color:"linear-gradient(135deg,#a18cd1,#fbc2eb)", shortDesc:"Analyze data and generate insights to support business decisions.", description:"Data Analysts collect, clean, and analyze datasets to help businesses understand trends and make informed decisions. They are expert storytellers with data — turning numbers into clear, actionable reports.", skills:[{name:"Excel & Google Sheets",icon:"fas fa-table"},{name:"SQL",icon:"fas fa-database"},{name:"Python / R for Analysis",icon:"fab fa-python"},{name:"Tableau / Power BI",icon:"fas fa-chart-bar"},{name:"Data Cleaning & ETL",icon:"fas fa-broom"},{name:"Statistical Analysis",icon:"fas fa-calculator"},{name:"Data Storytelling",icon:"fas fa-chart-pie"},{name:"Business Intelligence Tools",icon:"fas fa-tachometer-alt"}], projects:[{title:"Sales Dashboard",desc:"Build an interactive dashboard in Tableau or Power BI showing sales KPIs, trends, and regional performance.",difficulty:"beginner"},{title:"COVID-19 Data Analysis",desc:"Analyze global COVID data to find trends, correlations, and create compelling visualizations with Python.",difficulty:"intermediate"},{title:"Customer Segmentation",desc:"Use clustering algorithms to segment customers by behavior and create targeted marketing insights.",difficulty:"advanced"}], platforms:[{name:"Google Data Analytics",desc:"Professional certificate",icon:"fab fa-google",color:"#4285F4",url:"https://coursera.org/professional-certificates/google-data-analytics"},{name:"Mode Analytics",desc:"SQL practice for analysts",icon:"fas fa-database",color:"#5B2FC9",url:"https://mode.com"},{name:"DataCamp",desc:"Data analyst tracks",icon:"fas fa-chart-line",color:"#03EF62",url:"https://datacamp.com"},{name:"Tableau Public",desc:"Free Tableau for learning",icon:"fas fa-chart-area",color:"#E97627",url:"https://public.tableau.com"},{name:"Kaggle",desc:"Practice with real datasets",icon:"fas fa-trophy",color:"#20BEFF",url:"https://kaggle.com"}] },
+  { id:"ml-engineer", title:"Machine Learning Engineer", type:"it", icon:"fas fa-brain", color:"linear-gradient(135deg,#4776e6,#8e54e9)", shortDesc:"Design and deploy scalable ML models in production systems.", description:"ML Engineers bridge the gap between data science and software engineering. They take ML models from research to production — building scalable pipelines, deploying models, and maintaining ML systems that power real-world products.", skills:[{name:"Python & TensorFlow/PyTorch",icon:"fab fa-python"},{name:"Deep Learning",icon:"fas fa-brain"},{name:"Feature Engineering",icon:"fas fa-cogs"},{name:"MLflow / MLOps Tools",icon:"fas fa-boxes"},{name:"Docker & Kubernetes",icon:"fab fa-docker"},{name:"Cloud ML (AWS SageMaker)",icon:"fas fa-cloud"},{name:"Model Evaluation & Tuning",icon:"fas fa-sliders-h"},{name:"SQL & Data Pipelines",icon:"fas fa-database"},{name:"API Development",icon:"fas fa-plug"}], projects:[{title:"Image Classification API",desc:"Train a CNN model and deploy it as a REST API that classifies images in real time.",difficulty:"beginner"},{title:"Sentiment Analysis Pipeline",desc:"Build an end-to-end NLP pipeline from data collection to model serving with monitoring.",difficulty:"intermediate"},{title:"ML Platform with MLflow",desc:"Create a full MLOps platform with experiment tracking, model registry, and automated retraining.",difficulty:"advanced"}], platforms:[{name:"fast.ai",desc:"Practical deep learning course",icon:"fas fa-bolt",color:"#00A98F",url:"https://fast.ai"},{name:"Coursera (DeepLearning.AI)",desc:"Deep learning specialization",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org/specializations/deep-learning"},{name:"Hugging Face",desc:"NLP models and transformers",icon:"fas fa-robot",color:"#FFD21E",url:"https://huggingface.co"},{name:"Google ML Crash Course",desc:"Free ML fundamentals",icon:"fab fa-google",color:"#4285F4",url:"https://developers.google.com/machine-learning/crash-course"},{name:"Papers With Code",desc:"Latest ML research + code",icon:"fas fa-file-code",color:"#21cbf3",url:"https://paperswithcode.com"}] },
+  { id:"devops-engineer", title:"DevOps Engineer", type:"it", icon:"fas fa-infinity", color:"linear-gradient(135deg,#f7971e,#ffd200)", shortDesc:"Automate software delivery pipelines and manage infrastructure.", description:"DevOps Engineers streamline the software delivery process by building CI/CD pipelines, managing infrastructure as code, and ensuring systems are reliable, scalable, and secure.", skills:[{name:"Linux & Shell Scripting",icon:"fab fa-linux"},{name:"Docker & Kubernetes",icon:"fab fa-docker"},{name:"CI/CD (Jenkins, GitHub Actions)",icon:"fas fa-code-branch"},{name:"Terraform / Ansible",icon:"fas fa-layer-group"},{name:"AWS / Azure / GCP",icon:"fas fa-cloud"},{name:"Monitoring (Prometheus, Grafana)",icon:"fas fa-chart-line"},{name:"Networking Fundamentals",icon:"fas fa-network-wired"},{name:"Git & Version Control",icon:"fab fa-git-alt"},{name:"Security Best Practices",icon:"fas fa-shield-alt"}], projects:[{title:"CI/CD Pipeline",desc:"Set up a full CI/CD pipeline using GitHub Actions that automatically tests, builds, and deploys a web app.",difficulty:"beginner"},{title:"Kubernetes Cluster",desc:"Deploy a microservices app to a local Kubernetes cluster with auto-scaling and health checks.",difficulty:"intermediate"},{title:"IaC with Terraform",desc:"Provision a complete cloud infrastructure on AWS using Terraform with modules, state management, and secrets.",difficulty:"advanced"}], platforms:[{name:"Linux Foundation",desc:"Linux & DevOps certifications",icon:"fab fa-linux",color:"#333333",url:"https://training.linuxfoundation.org"},{name:"Kodekloud",desc:"Hands-on DevOps labs",icon:"fas fa-terminal",color:"#00A4EF",url:"https://kodekloud.com"},{name:"Coursera (Google SRE)",desc:"SRE fundamentals",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Docker Docs",desc:"Official Docker learning path",icon:"fab fa-docker",color:"#2496ED",url:"https://docs.docker.com/get-started"},{name:"YouTube (TechWorld)",desc:"DevOps tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@TechWorldwithNana"}] },
+  { id:"cloud-engineer", title:"Cloud Engineer", type:"it", icon:"fas fa-cloud", color:"linear-gradient(135deg,#4facfe,#00f2fe)", shortDesc:"Design and manage cloud infrastructure on AWS, Azure or GCP.", description:"Cloud Engineers architect and manage scalable, secure, and cost-effective cloud infrastructure. They work with platforms like AWS, Azure, and GCP to build and maintain services that support modern applications.", skills:[{name:"AWS / Azure / GCP",icon:"fas fa-cloud"},{name:"Cloud Networking (VPC, DNS)",icon:"fas fa-network-wired"},{name:"Infrastructure as Code (Terraform)",icon:"fas fa-code"},{name:"Containers & Kubernetes",icon:"fab fa-docker"},{name:"Cloud Security & IAM",icon:"fas fa-shield-alt"},{name:"Serverless (Lambda, Functions)",icon:"fas fa-bolt"},{name:"Cost Optimization",icon:"fas fa-coins"},{name:"Monitoring & Logging",icon:"fas fa-chart-line"},{name:"Linux Administration",icon:"fab fa-linux"}], projects:[{title:"Static Website on S3",desc:"Host a static website on AWS S3 with CloudFront CDN, custom domain, and SSL certificate.",difficulty:"beginner"},{title:"Serverless API",desc:"Build a serverless REST API using AWS Lambda, API Gateway, and DynamoDB with proper IAM roles.",difficulty:"intermediate"},{title:"Multi-Region Architecture",desc:"Design and deploy a highly available, multi-region application with failover, load balancing and disaster recovery.",difficulty:"advanced"}], platforms:[{name:"AWS Skill Builder",desc:"Official AWS training platform",icon:"fab fa-aws",color:"#FF9900",url:"https://skillbuilder.aws"},{name:"Google Cloud Skills Boost",desc:"GCP training & certifications",icon:"fab fa-google",color:"#4285F4",url:"https://cloudskillsboost.google"},{name:"A Cloud Guru",desc:"Cloud certification prep",icon:"fas fa-cloud",color:"#FF6F00",url:"https://acloudguru.com"},{name:"Coursera (IBM Cloud)",desc:"Cloud computing specialization",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"YouTube (freeCodeCamp)",desc:"Cloud tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@freecodecamp"}] },
+  { id:"cybersecurity-analyst", title:"Cybersecurity Analyst", type:"it", icon:"fas fa-shield-alt", color:"linear-gradient(135deg,#f7971e,#ffd200)", shortDesc:"Protect systems and networks from cyber threats and vulnerabilities.", description:"Cybersecurity Analysts protect organizations from digital threats by monitoring networks, analyzing vulnerabilities, and responding to incidents. They are the guardians of an organization's digital assets.", skills:[{name:"Network Security",icon:"fas fa-network-wired"},{name:"Ethical Hacking / Penetration Testing",icon:"fas fa-user-secret"},{name:"SIEM Tools (Splunk, QRadar)",icon:"fas fa-eye"},{name:"Incident Response",icon:"fas fa-fire-extinguisher"},{name:"Linux & Windows Security",icon:"fab fa-linux"},{name:"Cryptography Fundamentals",icon:"fas fa-lock"},{name:"Compliance (ISO 27001, GDPR)",icon:"fas fa-certificate"},{name:"Vulnerability Assessment",icon:"fas fa-search"},{name:"Firewall & IDS/IPS",icon:"fas fa-shield-alt"}], projects:[{title:"Home Lab Security Setup",desc:"Set up a virtualized home lab with pfSense firewall, Snort IDS, and practice monitoring network traffic.",difficulty:"beginner"},{title:"CTF Challenges Portfolio",desc:"Solve 10+ Capture The Flag challenges on HackTheBox/TryHackMe and document your methodology.",difficulty:"intermediate"},{title:"Vulnerability Assessment Report",desc:"Conduct a full vulnerability assessment on a test environment and write a professional penetration testing report.",difficulty:"advanced"}], platforms:[{name:"TryHackMe",desc:"Beginner-friendly cybersecurity labs",icon:"fas fa-flag",color:"#C11111",url:"https://tryhackme.com"},{name:"HackTheBox",desc:"Hands-on hacking challenges",icon:"fas fa-terminal",color:"#9FEF00",url:"https://hackthebox.com"},{name:"CompTIA Security+",desc:"Industry standard certification",icon:"fas fa-certificate",color:"#B51A29",url:"https://comptia.org/certifications/security"},{name:"Coursera (IBM Cybersecurity)",desc:"Cybersecurity analyst cert",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"YouTube (NetworkChuck)",desc:"Cybersecurity tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@NetworkChuck"}] },
+  { id:"uiux-designer", title:"UI/UX Designer", type:"it", icon:"fas fa-palette", color:"linear-gradient(135deg,#f093fb,#f5576c)", shortDesc:"Design intuitive, beautiful user experiences for digital products.", description:"UI/UX Designers create the look, feel, and usability of digital products. They combine user research, interaction design, and visual design to build experiences that are both beautiful and functional.", skills:[{name:"Figma / Adobe XD",icon:"fab fa-figma"},{name:"User Research & Personas",icon:"fas fa-users"},{name:"Wireframing & Prototyping",icon:"fas fa-drafting-compass"},{name:"Interaction Design",icon:"fas fa-hand-pointer"},{name:"Design Systems & Components",icon:"fas fa-cubes"},{name:"Accessibility (WCAG)",icon:"fas fa-universal-access"},{name:"Usability Testing",icon:"fas fa-flask"},{name:"Visual Design Principles",icon:"fas fa-paint-brush"},{name:"HTML/CSS Basics",icon:"fab fa-css3-alt"}], projects:[{title:"App Redesign Case Study",desc:"Pick an existing app (like a banking app), research its pain points, and redesign 5 key screens with rationale.",difficulty:"beginner"},{title:"Design System",desc:"Create a full design system with components, tokens, typography, and usage guidelines for a fictional brand.",difficulty:"intermediate"},{title:"End-to-End Product Design",desc:"From user research and journey maps to high-fidelity prototype and usability test report for a new product.",difficulty:"advanced"}], platforms:[{name:"Figma (Free)",desc:"Industry standard design tool",icon:"fab fa-figma",color:"#F24E1E",url:"https://figma.com"},{name:"Coursera (Google UX Design)",desc:"Google UX Design certificate",icon:"fab fa-google",color:"#4285F4",url:"https://coursera.org/professional-certificates/google-ux-design"},{name:"Nielsen Norman Group",desc:"UX research & articles",icon:"fas fa-book",color:"#003087",url:"https://nngroup.com"},{name:"Interaction Design Foundation",desc:"UX courses & community",icon:"fas fa-graduation-cap",color:"#E74C3C",url:"https://interaction-design.org"},{name:"YouTube (DesignCourse)",desc:"UI/UX tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@DesignCourse"}] },
+  { id:"mobile-developer", title:"Mobile App Developer", type:"it", icon:"fas fa-mobile-alt", color:"linear-gradient(135deg,#43e97b,#38f9d7)", shortDesc:"Build native and cross-platform mobile apps for iOS and Android.", description:"Mobile App Developers create applications for smartphones and tablets. They build native apps for iOS (Swift) or Android (Kotlin), or use cross-platform frameworks like React Native and Flutter to target both platforms.", skills:[{name:"React Native / Flutter",icon:"fab fa-react"},{name:"Swift (iOS)",icon:"fab fa-apple"},{name:"Kotlin (Android)",icon:"fab fa-android"},{name:"State Management",icon:"fas fa-cubes"},{name:"REST APIs & GraphQL",icon:"fas fa-plug"},{name:"Push Notifications",icon:"fas fa-bell"},{name:"App Store Deployment",icon:"fas fa-upload"},{name:"Mobile UI Design",icon:"fas fa-palette"},{name:"SQLite / Realm",icon:"fas fa-database"}], projects:[{title:"Weather App",desc:"Build a cross-platform weather app with React Native using a weather API, location services, and offline mode.",difficulty:"beginner"},{title:"Expense Tracker",desc:"Create a personal finance app with charts, categories, budget limits, and local data persistence.",difficulty:"intermediate"},{title:"Real-Time Chat App",desc:"Build a full-featured chat app with Firebase — rooms, push notifications, image sharing, and online status.",difficulty:"advanced"}], platforms:[{name:"React Native Docs",desc:"Official React Native guide",icon:"fab fa-react",color:"#61DAFB",url:"https://reactnative.dev"},{name:"Flutter (Google)",desc:"Flutter official docs & courses",icon:"fab fa-google",color:"#54C5F8",url:"https://flutter.dev"},{name:"Udemy",desc:"Mobile dev courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"AppBrewery (Angela Yu)",desc:"iOS & Flutter bootcamps",icon:"fas fa-graduation-cap",color:"#1DA1F2",url:"https://udemy.com"},{name:"YouTube (Traversy)",desc:"React Native tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@TraversyMedia"}] },
+  { id:"database-administrator", title:"Database Administrator", type:"it", icon:"fas fa-database", color:"linear-gradient(135deg,#30cfd0,#330867)", shortDesc:"Design, implement, and maintain database systems for organizations.", description:"Database Administrators (DBAs) are responsible for the performance, integrity, and security of databases. They install, configure, and maintain database servers, and work to optimize queries and ensure backups and recovery procedures are in place.", skills:[{name:"SQL (PostgreSQL, MySQL)",icon:"fas fa-database"},{name:"NoSQL (MongoDB, Redis)",icon:"fas fa-leaf"},{name:"Database Design & Modeling",icon:"fas fa-project-diagram"},{name:"Query Optimization",icon:"fas fa-tachometer-alt"},{name:"Backup & Recovery",icon:"fas fa-save"},{name:"Replication & Clustering",icon:"fas fa-server"},{name:"Database Security",icon:"fas fa-lock"},{name:"Linux Administration",icon:"fab fa-linux"},{name:"Cloud Databases (RDS, Atlas)",icon:"fas fa-cloud"}], projects:[{title:"Database for an E-Commerce App",desc:"Design a normalized relational database schema for an e-commerce platform with products, users, orders, and reviews.",difficulty:"beginner"},{title:"Query Optimization Project",desc:"Take a slow database with large datasets, profile queries, add indexes, and improve query performance by 10x.",difficulty:"intermediate"},{title:"High-Availability Database Cluster",desc:"Set up a PostgreSQL primary-replica cluster with automatic failover, connection pooling, and point-in-time recovery.",difficulty:"advanced"}], platforms:[{name:"PostgreSQL Docs",desc:"Official PostgreSQL tutorial",icon:"fas fa-database",color:"#336791",url:"https://postgresql.org/docs"},{name:"MongoDB University",desc:"Free MongoDB courses",icon:"fas fa-leaf",color:"#00ED64",url:"https://learn.mongodb.com"},{name:"Udemy",desc:"Database administration courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"SQLZoo",desc:"Interactive SQL practice",icon:"fas fa-terminal",color:"#0099CC",url:"https://sqlzoo.net"},{name:"YouTube (freeCodeCamp)",desc:"Database tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@freecodecamp"}] },
+  { id:"qa-engineer", title:"QA / Test Engineer", type:"it", icon:"fas fa-bug", color:"linear-gradient(135deg,#11998e,#38ef7d)", shortDesc:"Ensure software quality through testing strategies and automation.", description:"QA Engineers are the quality gatekeepers of software development. They design test plans, write automated test scripts, and perform manual testing to ensure software meets requirements and is free of defects before release.", skills:[{name:"Manual Testing Fundamentals",icon:"fas fa-clipboard-check"},{name:"Selenium / Cypress",icon:"fas fa-robot"},{name:"API Testing (Postman)",icon:"fas fa-plug"},{name:"Test Case Design",icon:"fas fa-list-ul"},{name:"Bug Reporting (JIRA)",icon:"fab fa-jira"},{name:"CI/CD Integration",icon:"fas fa-code-branch"},{name:"Performance Testing (JMeter)",icon:"fas fa-tachometer-alt"},{name:"SQL for Testing",icon:"fas fa-database"},{name:"Agile / Scrum",icon:"fas fa-sync-alt"}], projects:[{title:"Test Plan for a Web App",desc:"Write a comprehensive test plan for a sample web app covering test cases, test data, and expected results.",difficulty:"beginner"},{title:"Selenium Automation Suite",desc:"Build an automated regression test suite for an e-commerce site using Selenium and TestNG.",difficulty:"intermediate"},{title:"CI/CD Testing Pipeline",desc:"Integrate automated tests into a CI/CD pipeline so tests run on every pull request with reporting.",difficulty:"advanced"}], platforms:[{name:"ISTQB",desc:"Software testing certification",icon:"fas fa-certificate",color:"#003399",url:"https://istqb.org"},{name:"Coursera (Software Testing)",desc:"Testing specializations",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Test Automation University",desc:"Free automation courses",icon:"fas fa-robot",color:"#00B300",url:"https://testautomationu.applitools.com"},{name:"Postman Learning Center",desc:"API testing guide",icon:"fas fa-plug",color:"#FF6C37",url:"https://learning.postman.com"},{name:"Udemy",desc:"QA and testing courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"}] },
+  { id:"blockchain-developer", title:"Blockchain Developer", type:"it", icon:"fas fa-link", color:"linear-gradient(135deg,#f7971e,#ffd200)", shortDesc:"Build decentralized applications and smart contracts on blockchain.", description:"Blockchain Developers build decentralized applications (dApps) and smart contracts on platforms like Ethereum. They work with cryptographic principles, consensus mechanisms, and distributed ledger technology to create transparent, trustless systems.", skills:[{name:"Solidity (Smart Contracts)",icon:"fas fa-file-code"},{name:"Ethereum / Web3.js",icon:"fab fa-ethereum"},{name:"Truffle / Hardhat",icon:"fas fa-tools"},{name:"React for dApps",icon:"fab fa-react"},{name:"Cryptography Fundamentals",icon:"fas fa-lock"},{name:"IPFS / Decentralized Storage",icon:"fas fa-server"},{name:"DeFi Protocols",icon:"fas fa-coins"},{name:"Gas Optimization",icon:"fas fa-tachometer-alt"},{name:"Security Auditing",icon:"fas fa-shield-alt"}], projects:[{title:"Simple Token Contract",desc:"Deploy an ERC-20 token on a testnet using Solidity and Hardhat with minting and transfer functionality.",difficulty:"beginner"},{title:"NFT Marketplace",desc:"Build an NFT marketplace where users can mint, list, buy, and sell NFTs with MetaMask integration.",difficulty:"intermediate"},{title:"DeFi Lending Protocol",desc:"Create a decentralized lending protocol with collateral, liquidation logic, and interest rate calculations.",difficulty:"advanced"}], platforms:[{name:"CryptoZombies",desc:"Learn Solidity by building games",icon:"fas fa-gamepad",color:"#745DDF",url:"https://cryptozombies.io"},{name:"Alchemy University",desc:"Free web3 developer courses",icon:"fas fa-graduation-cap",color:"#3C3C9B",url:"https://university.alchemy.com"},{name:"Ethereum.org",desc:"Official Ethereum developer docs",icon:"fab fa-ethereum",color:"#627EEA",url:"https://ethereum.org/en/developers"},{name:"Buildspace",desc:"Build and ship web3 projects",icon:"fas fa-rocket",color:"#7F5AF0",url:"https://buildspace.so"},{name:"YouTube (Patrick Collins)",desc:"Smart contract tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@PatrickAlphaC"}] },
+  { id:"product-manager", title:"Product Manager", type:"non-it", icon:"fas fa-compass", color:"linear-gradient(135deg,#5b8cff,#8b6df5)", shortDesc:"Define product vision and drive cross-functional teams to build great products.", description:"Product Managers are the CEOs of their products. They define the vision, strategy, and roadmap for a product, and work cross-functionally with engineering, design, and business teams to deliver value to users and the business.", skills:[{name:"Product Strategy & Vision",icon:"fas fa-compass"},{name:"User Research & Personas",icon:"fas fa-users"},{name:"Roadmap Planning",icon:"fas fa-map"},{name:"Data Analysis & Metrics",icon:"fas fa-chart-bar"},{name:"Agile / Scrum",icon:"fas fa-sync-alt"},{name:"Stakeholder Management",icon:"fas fa-handshake"},{name:"A/B Testing",icon:"fas fa-flask"},{name:"Wireframing (Figma basics)",icon:"fas fa-drafting-compass"},{name:"SQL for Data Queries",icon:"fas fa-database"}], projects:[{title:"Product Case Study",desc:"Choose an existing product, analyze it deeply, and write a 5-page product tear-down with improvement proposals.",difficulty:"beginner"},{title:"Feature Prioritization Framework",desc:"Build a RICE/KANO model, apply it to a real product backlog, and present a 6-month roadmap.",difficulty:"intermediate"},{title:"Launch a Mini Product",desc:"Ideate, define requirements, manage development (no-code), launch, measure, and iterate on a small SaaS product.",difficulty:"advanced"}], platforms:[{name:"Product School",desc:"PM certifications & community",icon:"fas fa-graduation-cap",color:"#E63946",url:"https://productschool.com"},{name:"Lenny's Newsletter",desc:"PM insights from top PMs",icon:"fas fa-envelope",color:"#4C4CF6",url:"https://lennysnewsletter.com"},{name:"Reforge",desc:"Advanced PM programs",icon:"fas fa-bolt",color:"#1a1a2e",url:"https://reforge.com"},{name:"Coursera (PM Certificates)",desc:"Google/IBM PM certifications",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Mind the Product",desc:"PM blog and community",icon:"fas fa-lightbulb",color:"#FF6B35",url:"https://mindtheproduct.com"}] },
+  { id:"project-manager", title:"Project Manager", type:"non-it", icon:"fas fa-tasks", color:"linear-gradient(135deg,#43e97b,#38f9d7)", shortDesc:"Plan, execute and deliver projects on time, scope and budget.", description:"Project Managers oversee the planning and execution of projects. They manage timelines, budgets, resources, and risks while coordinating with stakeholders to ensure project goals are met.", skills:[{name:"Project Planning",icon:"fas fa-calendar-alt"},{name:"Agile & Scrum",icon:"fas fa-sync-alt"},{name:"Risk Management",icon:"fas fa-exclamation-triangle"},{name:"Budgeting & Cost Management",icon:"fas fa-coins"},{name:"Stakeholder Communication",icon:"fas fa-comments"},{name:"JIRA / Trello",icon:"fab fa-jira"},{name:"Resource Planning",icon:"fas fa-users"},{name:"Status Reporting",icon:"fas fa-file-alt"},{name:"PMP / Prince2 Frameworks",icon:"fas fa-certificate"}], projects:[{title:"Project Plan for a Mock App",desc:"Create a detailed project plan for a fictional app launch: timeline, WBS, RACI chart, and risk register.",difficulty:"beginner"},{title:"Agile Sprint Simulation",desc:"Run a 2-week mock Agile sprint: plan, execute daily standups, retrospective, and sprint review.",difficulty:"intermediate"},{title:"End-to-End Software Project",desc:"Manage a real open-source contribution project: scope, coordinate contributors, track progress, and release.",difficulty:"advanced"}], platforms:[{name:"PMI (PMP Certification)",desc:"Global PM certification body",icon:"fas fa-certificate",color:"#005EB8",url:"https://pmi.org"},{name:"Coursera (Google PM)",desc:"Google Project Management cert",icon:"fab fa-google",color:"#4285F4",url:"https://coursera.org/professional-certificates/google-project-management"},{name:"Udemy",desc:"PMP prep courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"Asana Academy",desc:"Work management platform training",icon:"fas fa-tasks",color:"#F06A6A",url:"https://academy.asana.com"},{name:"Scrum.org",desc:"Scrum certifications",icon:"fas fa-sync-alt",color:"#009FDA",url:"https://scrum.org"}] },
+  { id:"business-analyst", title:"Business Analyst", type:"non-it", icon:"fas fa-search-dollar", color:"linear-gradient(135deg,#4776e6,#8e54e9)", shortDesc:"Bridge the gap between business needs and technical solutions.", description:"Business Analysts analyze business processes, identify improvement opportunities, and translate business needs into technical requirements.", skills:[{name:"Requirements Gathering",icon:"fas fa-list-ul"},{name:"Process Modeling (BPMN)",icon:"fas fa-project-diagram"},{name:"Data Analysis & Excel",icon:"fas fa-chart-bar"},{name:"SQL Basics",icon:"fas fa-database"},{name:"Use Case Writing",icon:"fas fa-file-alt"},{name:"Stakeholder Interviews",icon:"fas fa-comments"},{name:"Agile & Waterfall",icon:"fas fa-water"},{name:"Tableau / Power BI",icon:"fas fa-chart-pie"},{name:"Risk & Gap Analysis",icon:"fas fa-exclamation-circle"}], projects:[{title:"Process Improvement Analysis",desc:"Analyze a business process, document it in BPMN, identify inefficiencies, and propose improvements.",difficulty:"beginner"},{title:"Requirements Document for an App",desc:"Write a complete BRD/FRD for a fictional app with user stories, use cases, and acceptance criteria.",difficulty:"intermediate"},{title:"Digital Transformation Roadmap",desc:"Analyze a legacy process, assess current vs future state, and create a transformation plan.",difficulty:"advanced"}], platforms:[{name:"IIBA (CBAP Certification)",desc:"Business analysis certification",icon:"fas fa-certificate",color:"#00457C",url:"https://iiba.org"},{name:"Coursera (IBM BA)",desc:"Business analysis fundamentals",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Udemy",desc:"Business analysis courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"LinkedIn Learning",desc:"BA skills and tools",icon:"fab fa-linkedin-in",color:"#0A66C2",url:"https://linkedin.com/learning"},{name:"YouTube (BA Certification)",desc:"Free BA tutorial channel",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com"}] },
+  { id:"technical-recruiter", title:"Technical Recruiter", type:"non-it", icon:"fas fa-user-tie", color:"linear-gradient(135deg,#f7971e,#ffd200)", shortDesc:"Source and hire top technical talent for software companies.", description:"Technical Recruiters specialize in finding and hiring engineers, designers, and other tech professionals. They understand technical roles deeply enough to assess candidates and work closely with hiring managers.", skills:[{name:"LinkedIn Recruiting / Boolean Search",icon:"fab fa-linkedin-in"},{name:"Understanding of Tech Roles",icon:"fas fa-laptop-code"},{name:"ATS Systems (Greenhouse, Lever)",icon:"fas fa-database"},{name:"Candidate Screening",icon:"fas fa-user-check"},{name:"Interview Coordination",icon:"fas fa-calendar-check"},{name:"Employer Branding",icon:"fas fa-bullhorn"},{name:"Negotiation Skills",icon:"fas fa-handshake"},{name:"Data-Driven Recruiting Metrics",icon:"fas fa-chart-bar"},{name:"DEI Hiring Practices",icon:"fas fa-users"}], projects:[{title:"Build a Recruiting Dashboard",desc:"Create a dashboard tracking sourcing channels, conversion rates, time-to-hire for a mock recruiting pipeline.",difficulty:"beginner"},{title:"Job Description Redesign",desc:"Audit 10 real job descriptions for bias and clarity, rewrite them, and A/B test application rates.",difficulty:"intermediate"},{title:"Full-Cycle Hiring Process Design",desc:"Design a complete, DEI-conscious hiring process for a software engineering role from job post to offer.",difficulty:"advanced"}], platforms:[{name:"LinkedIn Talent Solutions",desc:"Official recruiting platform training",icon:"fab fa-linkedin-in",color:"#0A66C2",url:"https://business.linkedin.com/talent-solutions"},{name:"SHRM",desc:"HR & recruiting certifications",icon:"fas fa-certificate",color:"#0055A5",url:"https://shrm.org"},{name:"Recruitin.net",desc:"Sourcing strategies & Boolean search",icon:"fas fa-search",color:"#4A90D9",url:"https://recruitin.net"},{name:"Gem.com Blog",desc:"Data-driven recruiting insights",icon:"fas fa-gem",color:"#8B5CF6",url:"https://gem.com/blog"},{name:"Coursera",desc:"HR and talent management",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"}] },
+  { id:"digital-marketing", title:"Digital Marketing Specialist", type:"non-it", icon:"fas fa-bullhorn", color:"linear-gradient(135deg,#fa709a,#fee140)", shortDesc:"Drive online growth through SEO, social media, and paid campaigns.", description:"Digital Marketing Specialists plan and execute online marketing campaigns. In the software industry, they drive user acquisition, product awareness, and revenue growth through SEO, paid ads, social media, and content strategy.", skills:[{name:"SEO & Keyword Research",icon:"fas fa-search"},{name:"Google Ads / Meta Ads",icon:"fab fa-google"},{name:"Content Marketing Strategy",icon:"fas fa-pen-nib"},{name:"Social Media Marketing",icon:"fas fa-hashtag"},{name:"Email Marketing (Mailchimp)",icon:"fas fa-envelope"},{name:"Google Analytics 4",icon:"fas fa-chart-bar"},{name:"Conversion Rate Optimization",icon:"fas fa-funnel-dollar"},{name:"A/B Testing",icon:"fas fa-flask"},{name:"Marketing Automation (HubSpot)",icon:"fas fa-cogs"}], projects:[{title:"SEO Audit & Strategy",desc:"Perform a full SEO audit of a website using free tools, identify opportunities, and create a 3-month content plan.",difficulty:"beginner"},{title:"Google Ads Campaign",desc:"Set up, run, and optimize a small Google Search campaign with proper tracking and ad groups.",difficulty:"intermediate"},{title:"Full-Funnel Marketing Strategy",desc:"Build a complete TOFU-MOFU-BOFU strategy for a SaaS product including content, ads, email sequences, and analytics.",difficulty:"advanced"}], platforms:[{name:"Google Digital Garage",desc:"Free Google marketing courses",icon:"fab fa-google",color:"#4285F4",url:"https://grow.google/intl/en_in/google-digital-garage"},{name:"HubSpot Academy",desc:"Free inbound marketing certs",icon:"fas fa-bullhorn",color:"#FF7A59",url:"https://academy.hubspot.com"},{name:"Coursera (Meta Marketing)",desc:"Meta social media marketing cert",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org/professional-certificates/facebook-social-media-marketing"},{name:"Ahrefs Blog",desc:"SEO tutorials and guides",icon:"fas fa-search",color:"#FF8C00",url:"https://ahrefs.com/blog"},{name:"YouTube (Neil Patel)",desc:"Digital marketing tutorials",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@NeilPatel"}] },
+  { id:"content-writer", title:"Content Writer", type:"non-it", icon:"fas fa-pen-nib", color:"linear-gradient(135deg,#30cfd0,#330867)", shortDesc:"Create compelling written content for tech companies and products.", description:"Content Writers in the software industry create blog posts, documentation, case studies, website copy, and marketing materials. Technical content writers specialize in making complex technology accessible.", skills:[{name:"Technical Writing",icon:"fas fa-file-alt"},{name:"SEO Writing & Optimization",icon:"fas fa-search"},{name:"Storytelling & Copywriting",icon:"fas fa-pen-nib"},{name:"Research & Fact-Checking",icon:"fas fa-search"},{name:"Content Management (WordPress)",icon:"fab fa-wordpress"},{name:"Grammarly / Writing Tools",icon:"fas fa-spell-check"},{name:"Audience Analysis",icon:"fas fa-users"},{name:"Editing & Proofreading",icon:"fas fa-edit"},{name:"Content Strategy & Calendars",icon:"fas fa-calendar-alt"}], projects:[{title:"Tech Blog Series",desc:"Write a 10-article blog series explaining a technical concept for a non-technical audience.",difficulty:"beginner"},{title:"Developer Documentation",desc:"Write complete API documentation for an open-source project: quickstart, API reference, and code examples.",difficulty:"intermediate"},{title:"Content Marketing Strategy",desc:"Develop a full content strategy for a SaaS startup: editorial calendar, persona-based content map, and SEO plan.",difficulty:"advanced"}], platforms:[{name:"HubSpot Content Marketing",desc:"Free content marketing course",icon:"fas fa-bullhorn",color:"#FF7A59",url:"https://academy.hubspot.com/courses/content-marketing"},{name:"Coursera (Technical Writing)",desc:"Technical writing specialization",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"Copyblogger",desc:"Copywriting and content marketing",icon:"fas fa-pen",color:"#1F4E79",url:"https://copyblogger.com"},{name:"Write the Docs",desc:"Technical writing community",icon:"fas fa-book",color:"#3D4B61",url:"https://writethedocs.org"},{name:"Grammarly Blog",desc:"Writing tips & guides",icon:"fas fa-spell-check",color:"#15C39A",url:"https://grammarly.com/blog"}] },
+  { id:"sales-executive", title:"Sales Executive", type:"non-it", icon:"fas fa-handshake", color:"linear-gradient(135deg,#11998e,#38ef7d)", shortDesc:"Drive revenue by selling software products and services to clients.", description:"Sales Executives in the software industry sell SaaS products, software licenses, and IT services to businesses. They build relationships, manage pipelines, run demos, and close deals that drive company revenue.", skills:[{name:"Sales Process & CRM (Salesforce)",icon:"fas fa-funnel-dollar"},{name:"Product Demonstration Skills",icon:"fas fa-desktop"},{name:"Consultative Selling",icon:"fas fa-comments"},{name:"Negotiation & Closing",icon:"fas fa-handshake"},{name:"Lead Generation & Prospecting",icon:"fas fa-search"},{name:"Email Outreach (Sales Cadences)",icon:"fas fa-envelope"},{name:"Understanding of SaaS Metrics",icon:"fas fa-chart-bar"},{name:"LinkedIn Sales Navigator",icon:"fab fa-linkedin-in"},{name:"Cold Calling Techniques",icon:"fas fa-phone"}], projects:[{title:"Mock Sales Pitch & Demo",desc:"Choose a real SaaS product (like Notion or Slack), build a full sales deck, and practice a 15-minute product demo.",difficulty:"beginner"},{title:"Sales Pipeline in CRM",desc:"Set up a full sales pipeline in HubSpot CRM with deal stages, email sequences, and a 30-day outreach plan.",difficulty:"intermediate"},{title:"Territory Sales Plan",desc:"Build a complete territory sales plan with TAM analysis, account segmentation, outreach strategy, and revenue targets.",difficulty:"advanced"}], platforms:[{name:"HubSpot Sales Certification",desc:"Free sales training & certification",icon:"fas fa-bullhorn",color:"#FF7A59",url:"https://academy.hubspot.com"},{name:"Salesforce Trailhead",desc:"CRM & sales skills platform",icon:"fas fa-cloud",color:"#00A1E0",url:"https://trailhead.salesforce.com"},{name:"LinkedIn Learning (Sales)",desc:"B2B sales courses",icon:"fab fa-linkedin-in",color:"#0A66C2",url:"https://linkedin.com/learning"},{name:"Coursera",desc:"Sales strategy courses",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"YouTube (Alex Hormozi)",desc:"Sales and business growth",icon:"fab fa-youtube",color:"#FF0000",url:"https://youtube.com/@AlexHormozi"}] },
+  { id:"hr-manager", title:"HR Manager", type:"non-it", icon:"fas fa-users-cog", color:"linear-gradient(135deg,#a18cd1,#fbc2eb)", shortDesc:"Manage people operations, culture, and organizational development.", description:"HR Managers in tech companies handle the full employee lifecycle — from recruiting and onboarding to performance management, learning & development, and employee relations.", skills:[{name:"Talent Acquisition",icon:"fas fa-user-plus"},{name:"Performance Management",icon:"fas fa-chart-line"},{name:"Employment Law & Compliance",icon:"fas fa-gavel"},{name:"HR Information Systems (Workday)",icon:"fas fa-database"},{name:"Learning & Development",icon:"fas fa-graduation-cap"},{name:"Compensation & Benefits",icon:"fas fa-coins"},{name:"Employee Relations",icon:"fas fa-hands-helping"},{name:"DEI Programs",icon:"fas fa-balance-scale"},{name:"OKR Frameworks",icon:"fas fa-bullseye"}], projects:[{title:"Employee Onboarding Plan",desc:"Create a comprehensive 90-day onboarding program for new software engineers with milestones and resources.",difficulty:"beginner"},{title:"People Analytics Dashboard",desc:"Build a dashboard tracking headcount, attrition, engagement scores, and DEI metrics for a mock company.",difficulty:"intermediate"},{title:"Performance Review System Redesign",desc:"Research and redesign a performance review process using OKRs, 360 feedback, and continuous check-ins.",difficulty:"advanced"}], platforms:[{name:"SHRM (HR Certification)",desc:"SHRM-CP / SHRM-SCP certification",icon:"fas fa-certificate",color:"#0055A5",url:"https://shrm.org"},{name:"Coursera (HR Analytics)",desc:"HR analytics courses",icon:"fas fa-graduation-cap",color:"#0056D2",url:"https://coursera.org"},{name:"LinkedIn Learning",desc:"HR management skills",icon:"fab fa-linkedin-in",color:"#0A66C2",url:"https://linkedin.com/learning"},{name:"Udemy",desc:"HR management courses",icon:"fas fa-play-circle",color:"#EC5252",url:"https://udemy.com"},{name:"AIHR",desc:"Digital HR upskilling",icon:"fas fa-users-cog",color:"#FF6F61",url:"https://aihr.com"}] },
+];
+
+/* ─── State ──────────────────────────────────── */
+let currentFilter = 'all';
+let searchQuery = '';
+let savedRoles = JSON.parse(localStorage.getItem('zhero_saved') || '[]');
+let viewedRoles = JSON.parse(localStorage.getItem('zhero_viewed') || '[]');
+let selectedInterests = [];
+
+/* ─── Theme ──────────────────────────────────── */
+function initTheme(){
+  const saved = localStorage.getItem('zhero_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('zhero_theme', next);
+  updateThemeIcon(next);
+}
+function updateThemeIcon(theme){
+  const icon = document.getElementById('themeIcon');
+  if(icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+/* ─── Loader ─────────────────────────────────── */
+function initLoader(){
+  setTimeout(()=>{ document.getElementById('loader').classList.add('hidden'); }, 1900);
+}
+
+/* ─── Navbar ─────────────────────────────────── */
+function initNavbar(){
+  window.addEventListener('scroll', ()=>{
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+}
+
+/* ─── Mobile Menu ────────────────────────────── */
+function initMobileMenu(){
+  document.getElementById('hamburger').addEventListener('click', ()=>{
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+}
+function closeMobileMenu(){ document.getElementById('mobileMenu').classList.remove('open'); }
+
+/* ─── Page Navigation ────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p = document.getElementById('page-'+name);
+  if(p){ p.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+  if(name==='dashboard') renderDashboard();
+}
+
+/* ─── Toast ──────────────────────────────────── */
+function showToast(msg, icon='fas fa-check-circle'){
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<i class="${icon}"></i>${msg}`;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.animation='toastIn 0.3s ease reverse'; setTimeout(()=>t.remove(),300); }, 2500);
+}
+
+/* ─── Bookmark / Save ────────────────────────── */
+function toggleSave(roleId, e){
+  if(e){ e.stopPropagation(); }
+  const idx = savedRoles.indexOf(roleId);
+  if(idx>-1){ savedRoles.splice(idx,1); showToast('Role removed from saved', 'fas fa-bookmark'); }
+  else { savedRoles.push(roleId); showToast('Role saved! View in Dashboard', 'fas fa-bookmark'); }
+  localStorage.setItem('zhero_saved', JSON.stringify(savedRoles));
+  document.querySelectorAll(`[data-savebtn="${roleId}"]`).forEach(btn=>{
+    btn.classList.toggle('saved', savedRoles.includes(roleId));
+  });
+}
+function isSaved(id){ return savedRoles.includes(id); }
+
+/* ─── Track Viewed ───────────────────────────── */
+function trackViewed(roleId){
+  if(!viewedRoles.includes(roleId)){ viewedRoles.push(roleId); localStorage.setItem('zhero_viewed', JSON.stringify(viewedRoles)); }
+}
+
+/* ─── Hero Canvas ────────────────────────────── */
+function initHeroCanvas(){
+  const canvas = document.getElementById('heroCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const N = 60;
+  const particles = Array.from({length:N},()=>({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, vx:(Math.random()-0.5)*0.4, vy:(Math.random()-0.5)*0.4, r:Math.random()*2+1 }));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const isDark = document.documentElement.getAttribute('data-theme')!=='light';
+    const dc = isDark?'rgba(79,142,247,0.6)':'rgba(79,142,247,0.4)';
+    const lc = isDark?'rgba(79,142,247,':'rgba(124,90,245,';
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width) p.vx*=-1;
+      if(p.y<0||p.y>canvas.height) p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=dc; ctx.fill();
+    });
+    for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y, dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=lc+(1-dist/120)*0.25+')'; ctx.lineWidth=0.7; ctx.stroke(); }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ─── Scroll Animations ──────────────────────── */
+function initScrollAnimations(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('visible'),i*120); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.feature-card[data-animate]').forEach(c=>obs.observe(c));
+}
+
+/* ─── Scroll to Section ──────────────────────── */
+function scrollToSection(id){
+  showPage('home');
+  setTimeout(()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },100);
+}
+
+/* ─── Render Preview Cards ───────────────────── */
+function renderPreviewCards(){
+  const container = document.getElementById('previewCards');
+  if(!container) return;
+  const featured = ['software-developer','frontend-developer','data-scientist','ml-engineer','uiux-designer','devops-engineer','product-manager','cybersecurity-analyst','cloud-engineer','mobile-developer','blockchain-developer','qa-engineer'];
+  const roles = rolesData.filter(r=>featured.includes(r.id));
+  container.innerHTML = roles.map(role=>`
+    <div class="preview-role-card" onclick="openRoleDetail('${role.id}')">
+      <div class="role-icon" style="background:${role.color}"><i class="${role.icon}"></i></div>
+      <h4>${role.title}</h4>
+    </div>`).join('');
+}
+
+/* ─── Render Roles Grid ──────────────────────── */
+function renderRolesGrid(){
+  const itGrid = document.getElementById('itRolesGrid');
+  const nonItGrid = document.getElementById('nonItRolesGrid');
+  if(!itGrid||!nonItGrid) return;
+  const itRoles = rolesData.filter(r=>r.type==='it'&&matchesSearch(r));
+  const nonItRoles = rolesData.filter(r=>r.type==='non-it'&&matchesSearch(r));
+  const itVis = currentFilter==='all'||currentFilter==='it';
+  const nVis = currentFilter==='all'||currentFilter==='non-it';
+  document.getElementById('itSection').style.display=(itVis&&itRoles.length>0)?'':'none';
+  document.getElementById('nonItSection').style.display=(nVis&&nonItRoles.length>0)?'':'none';
+  if(itVis){ document.getElementById('itCount').textContent=`${itRoles.length} role${itRoles.length!==1?'s':''}`; itGrid.innerHTML=itRoles.map(renderRoleCard).join(''); }
+  if(nVis){ document.getElementById('nonItCount').textContent=`${nonItRoles.length} role${nonItRoles.length!==1?'s':''}`; nonItGrid.innerHTML=nonItRoles.map(renderRoleCard).join(''); }
+  document.getElementById('noResults').style.display=((itVis?itRoles.length:0)+(nVis?nonItRoles.length:0))===0?'block':'none';
+}
+
+function renderRoleCard(role){
+  const saved = isSaved(role.id);
+  return `<div class="role-card" onclick="openRoleDetail('${role.id}')">
+    <button class="bookmark-btn ${saved?'saved':''}" data-savebtn="${role.id}" onclick="toggleSave('${role.id}',event)" title="${saved?'Remove bookmark':'Save role'}"><i class="fas fa-bookmark"></i></button>
+    <div class="role-card-icon" style="background:${role.color}"><i class="${role.icon}"></i></div>
+    <h3>${role.title}</h3><p>${role.shortDesc}</p>
+    <div class="role-card-footer">
+      <span class="role-type-tag ${role.type}">${role.type==='it'?'IT Role':'Non-IT Role'}</span>
+      <div class="role-card-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>`;
+}
+
+/* ─── Filter & Search ────────────────────────── */
+function setFilter(filter, btn){
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else { const b=document.querySelector(`[data-filter="${filter}"]`); if(b) b.classList.add('active'); }
+  renderRolesGrid();
+}
+function filterRoles(){ searchQuery=document.getElementById('searchInput').value.toLowerCase().trim(); renderRolesGrid(); }
+function matchesSearch(role){
+  if(!searchQuery) return true;
+  return role.title.toLowerCase().includes(searchQuery)||role.shortDesc.toLowerCase().includes(searchQuery)||role.skills.some(s=>s.name.toLowerCase().includes(searchQuery));
+}
+
+/* ─── Open Role Detail ───────────────────────── */
+function openRoleDetail(roleId){
+  const role = rolesData.find(r=>r.id===roleId);
+  if(!role) return;
+  trackViewed(roleId);
+  const container = document.getElementById('detailContent');
+  if(!container) return;
+  const diffMap={beginner:'diff-beginner',intermediate:'diff-intermediate',advanced:'diff-advanced'};
+  const diffLabel={beginner:'🟢 Beginner',intermediate:'🟡 Intermediate',advanced:'🔴 Advanced'};
+  const badgeClass = role.type==='it'?'it-badge':'non-it-badge';
+  const saved = isSaved(roleId);
+  container.innerHTML = `
+    <div class="detail-header">
+      <div class="detail-role-meta">
+        <div class="detail-role-icon" style="background:${role.color}"><i class="${role.icon}"></i></div>
+        <div class="detail-title-group">
+          <h1>${role.title}</h1>
+          <div class="detail-badge roles-section-badge ${badgeClass}">${role.type==='it'?'<i class="fas fa-laptop-code"></i> IT Role':'<i class="fas fa-briefcase"></i> Non-IT Role'}</div>
+        </div>
+        <button class="bookmark-btn ${saved?'saved':''}" data-savebtn="${roleId}" onclick="toggleSave('${roleId}',event)" style="position:static;width:auto;padding:0.5rem 1.1rem;gap:0.5rem;border-radius:10px" title="${saved?'Remove bookmark':'Save role'}">
+          <i class="fas fa-bookmark"></i> ${saved?'Saved':'Save Role'}
+        </button>
+      </div>
+      <p class="detail-desc">${role.description}</p>
+    </div>
+    <div class="detail-section">
+      <h2 class="detail-section-title"><i class="fas fa-tools"></i> Skills Required</h2>
+      <div class="skills-tags">${role.skills.map(s=>`<span class="skill-tag"><i class="${s.icon}"></i>${s.name}</span>`).join('')}</div>
+    </div>
+    <div class="detail-section">
+      <h2 class="detail-section-title"><i class="fas fa-rocket"></i> Projects to Build</h2>
+      <div class="projects-grid">${role.projects.map((p,i)=>`<div class="project-card"><div class="project-num">0${i+1}</div><h4>${p.title}</h4><p>${p.desc}</p><span class="project-difficulty ${diffMap[p.difficulty]}">${diffLabel[p.difficulty]}</span></div>`).join('')}</div>
+    </div>
+    <div class="detail-section">
+      <h2 class="detail-section-title"><i class="fas fa-graduation-cap"></i> Learning Platforms</h2>
+      <div class="platforms-grid">${role.platforms.map(p=>`<a class="platform-card" href="${p.url}" target="_blank" rel="noopener noreferrer"><div class="platform-icon" style="background:${p.color}22;color:${p.color}"><i class="${p.icon}"></i></div><div class="platform-info"><h5>${p.name}</h5><p>${p.desc}</p></div><i class="fas fa-external-link-alt platform-arrow"></i></a>`).join('')}</div>
+    </div>`;
+  showPage('detail');
+}
+
+/* ─── AI Recommender ─────────────────────────── */
+const interestMap = {
+  coding: ['software-developer','frontend-developer','backend-developer','fullstack-developer'],
+  design: ['uiux-designer','frontend-developer'],
+  data: ['data-scientist','data-analyst','ml-engineer'],
+  security: ['cybersecurity-analyst','devops-engineer'],
+  management: ['product-manager','project-manager','business-analyst','hr-manager'],
+  marketing: ['digital-marketing','content-writer','sales-executive'],
+  cloud: ['cloud-engineer','devops-engineer'],
+  writing: ['content-writer','technical-recruiter'],
+  ai: ['ml-engineer','data-scientist'],
+  mobile: ['mobile-developer','frontend-developer'],
+};
+
+function toggleInterest(el){
+  el.classList.toggle('active');
+  const i = el.dataset.interest;
+  if(selectedInterests.includes(i)) selectedInterests = selectedInterests.filter(x=>x!==i);
+  else selectedInterests.push(i);
+}
+
+function runAIRecommender(){
+  if(selectedInterests.length===0){ showToast('Pick at least one interest first!', 'fas fa-exclamation-circle'); return; }
+  const scoreMap = {};
+  selectedInterests.forEach(int=>{ (interestMap[int]||[]).forEach(rid=>{ scoreMap[rid]=(scoreMap[rid]||0)+1; }); });
+  const sorted = Object.entries(scoreMap).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id])=>rolesData.find(r=>r.id===id)).filter(Boolean);
+  const container = document.getElementById('aiResultCards');
+  container.innerHTML = sorted.map(r=>`<div class="ai-result-chip" onclick="openRoleDetail('${r.id}')"><div style="width:22px;height:22px;border-radius:6px;background:${r.color};display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#fff"><i class="${r.icon}"></i></div>${r.title}</div>`).join('');
+  document.getElementById('aiResults').classList.add('visible');
+  showToast('Found '+sorted.length+' matching roles!', 'fas fa-magic');
+}
+
+/* ─── Dashboard ──────────────────────────────── */
+function renderDashboard(){
+  const savedList = document.getElementById('savedRolesList');
+  const statsEl = document.getElementById('explorationStats');
+  if(savedRoles.length===0){
+    savedList.innerHTML = '<div class="progress-empty"><i class="fas fa-bookmark"></i>No roles saved yet. Browse roles and bookmark your favourites.</div>';
+  } else {
+    savedList.innerHTML = savedRoles.map(id=>{ const r=rolesData.find(x=>x.id===id); if(!r) return ''; return `<div class="saved-role-item"><div class="sri-icon" style="background:${r.color}"><i class="${r.icon}"></i></div><div class="sri-info"><h4>${r.title}</h4><span>${r.type==='it'?'IT Role':'Non-IT Role'}</span></div><button class="sri-remove" onclick="removeSaved('${id}')" title="Remove"><i class="fas fa-times"></i></button></div>`; }).join('');
+  }
+  const total = rolesData.length;
+  const viewed = viewedRoles.length;
+  const itViewed = viewedRoles.filter(id=>{ const r=rolesData.find(x=>x.id===id); return r&&r.type==='it'; }).length;
+  const nonItViewed = viewedRoles.filter(id=>{ const r=rolesData.find(x=>x.id===id); return r&&r.type==='non-it'; }).length;
+  statsEl.innerHTML = `
+    <div class="progress-bar-item"><div class="pbi-header"><span>Overall Exploration</span><span>${viewed}/${total}</span></div><div class="pbi-bar"><div class="pbi-fill" style="width:${Math.round(viewed/total*100)}%"></div></div></div>
+    <div class="progress-bar-item"><div class="pbi-header"><span>IT Roles Explored</span><span>${itViewed}/${rolesData.filter(r=>r.type==='it').length}</span></div><div class="pbi-bar"><div class="pbi-fill" style="width:${Math.round(itViewed/rolesData.filter(r=>r.type==='it').length*100)}%"></div></div></div>
+    <div class="progress-bar-item"><div class="pbi-header"><span>Non-IT Roles Explored</span><span>${nonItViewed}/${rolesData.filter(r=>r.type==='non-it').length}</span></div><div class="pbi-bar"><div class="pbi-fill" style="width:${Math.round(nonItViewed/rolesData.filter(r=>r.type==='non-it').length*100)}%"></div></div></div>
+    <div style="margin-top:1.25rem;padding:1rem;background:var(--surface2);border-radius:10px;font-size:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem"><span style="color:var(--text2)">Saved Roles</span><span style="color:var(--accent);font-weight:700">${savedRoles.length}</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">Roles Visited</span><span style="color:var(--accent2);font-weight:700">${viewed}</span></div>
+    </div>`;
+}
+
+function removeSaved(id){
+  savedRoles = savedRoles.filter(x=>x!==id);
+  localStorage.setItem('zhero_saved', JSON.stringify(savedRoles));
+  renderDashboard();
+  document.querySelectorAll(`[data-savebtn="${id}"]`).forEach(btn=>btn.classList.remove('saved'));
+  showToast('Role removed', 'fas fa-trash');
+}
+
+/* ─── Keyboard Shortcuts ─────────────────────── */
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('page-detail').classList.contains('active')) showPage('roles');
+    else if(document.getElementById('page-roles').classList.contains('active')) showPage('home');
+  }
+});
+
+/* ─── Init ───────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  initTheme();
+  initLoader();
+  initNavbar();
+  initMobileMenu();
+  initHeroCanvas();
+  renderPreviewCards();
+  renderRolesGrid();
+  initScrollAnimations();
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+});
+</script>
+</body>
+</html>
